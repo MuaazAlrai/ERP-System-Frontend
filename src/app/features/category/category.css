@@ -1,0 +1,153 @@
+.categories-page{
+  padding:30px;
+  background:#f5f7fb;
+  min-height:100%;
+}
+
+.page-header{
+  margin-bottom:25px;
+}
+
+.page-header h1{
+  font-size:32px;
+  color:#1e293b;
+  margin-bottom:6px;
+}
+
+.page-header p{
+  color:#64748b;
+  font-size:15px;
+}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:350px 1fr;
+  gap:25px;
+}
+
+.form-card,
+.table-card{
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.form-card h2,
+.table-card h2{
+  margin-bottom:20px;
+  color:#0f172a;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #dbe3ec;
+  border-radius:10px;
+  font-size:15px;
+  margin-bottom:20px;
+  outline:none;
+}
+
+input:focus{
+  border-color:#2563eb;
+}
+
+.btn-row{
+  display:flex;
+  gap:10px;
+}
+
+button{
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.save-btn{
+  background:#2563eb;
+  color:white;
+}
+
+.cancel-btn{
+  background:#e2e8f0;
+  color:#111827;
+}
+
+.edit{
+  background:#f59e0b;
+  color:white;
+  margin-right:10px;
+}
+
+.delete{
+  background:#ef4444;
+  color:white;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+thead{
+  background:#f8fafc;
+}
+
+th,td{
+  padding:14px;
+  text-align:left;
+  border-bottom:1px solid #e5e7eb;
+}
+
+th{
+  color:#334155;
+}
+
+tbody tr:hover{
+  background:#f8fbff;
+}
+select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  margin-bottom:15px;
+  font-size:15px;
+}
+
+.add-product-btn{
+  width:100%;
+  background:#0ea5e9;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-bottom:20px;
+}
+
+.selected-products{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.product-chip{
+  background:#2563eb;
+  color:white;
+  padding:8px 12px;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+}
+
+.product-chip span{
+  cursor:pointer;
+  font-weight:bold;
+}

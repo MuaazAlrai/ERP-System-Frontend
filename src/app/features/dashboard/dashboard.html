@@ -1,0 +1,150 @@
+<div class="dashboard-page">
+
+  <!-- TOP HEADER -->
+  <div class="top-header">
+
+    <div>
+      <h1>ERP Dashboard</h1>
+      <p>
+        Welcome back — monitor your business analytics
+      </p>
+    </div>
+
+    <div class="profile-box">
+      <div class="profile-circle">
+        A
+      </div>
+
+      <div>
+        <h4>Admin Panel</h4>
+        <span>Electronic Store ERP</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="stats-grid">
+
+    <div class="card blue">
+      <div>
+        <h3>Total Products</h3>
+        <h2>{{ totalProducts }}</h2>
+      </div>
+
+      <div class="icon">📦</div>
+    </div>
+
+    <div class="card green">
+      <div>
+        <h3>Total Categories</h3>
+        <h2>{{ totalCategories }}</h2>
+      </div>
+
+      <div class="icon">🗂️</div>
+    </div>
+
+    <div class="card purple">
+      <div>
+        <h3>Total Customers</h3>
+        <h2>{{ totalCustomers }}</h2>
+      </div>
+
+      <div class="icon">👥</div>
+    </div>
+
+    <div class="card orange">
+      <div>
+        <h3>Total Orders</h3>
+        <h2>{{ totalOrders }}</h2>
+      </div>
+
+      <div class="icon">🛒</div>
+    </div>
+
+  </div>
+
+  <!-- REVENUE -->
+  <div class="revenue-card">
+
+    <div>
+      <h3>Total Revenue</h3>
+      <h1>Rs. {{ totalRevenue }}</h1>
+    </div>
+
+    <div class="revenue-icon">
+      💰
+    </div>
+
+  </div>
+
+  <!-- INFO CARDS -->
+  <div class="mini-grid">
+
+    <div class="mini-card">
+      <h4>New Customers</h4>
+      <h2>{{ recentCustomers }}</h2>
+      <p>Added this week</p>
+    </div>
+
+    <div class="mini-card">
+      <h4>New Orders</h4>
+      <h2>{{ recentOrders }}</h2>
+      <p>Orders this week</p>
+    </div>
+
+    <div class="mini-card">
+      <h4>System Status</h4>
+      <h2>Active</h2>
+      <p>ERP Running Smoothly</p>
+    </div>
+
+  </div>
+
+  <!-- CHART SECTION -->
+  <div class="charts-grid">
+
+    <!-- BAR -->
+    <div class="chart-card">
+      <h2>Business Analytics</h2>
+
+      <canvas
+        baseChart
+        [datasets]="barChartData"
+        [labels]="barChartLabels"
+        [legend]="true"
+        [type]="'bar'">
+      </canvas>
+    </div>
+
+    <!-- PIE -->
+    <div class="chart-card">
+      <h2>Store Distribution</h2>
+
+      <canvas
+        baseChart
+        [datasets]="pieChartData"
+        [labels]="pieChartLabels"
+        [legend]="true"
+        [type]="'pie'">
+      </canvas>
+    </div>
+
+  </div>
+
+  <!-- WEEKLY GRAPH -->
+  <div class="chart-card line-chart">
+
+    <h2>Weekly Orders Overview</h2>
+
+    <canvas
+      baseChart
+      [datasets]="lineChartData"
+      [labels]="lineChartLabels"
+      [legend]="true"
+      [type]="'line'">
+    </canvas>
+
+  </div>
+
+</div>

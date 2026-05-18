@@ -1,0 +1,125 @@
+<div class="customers-page">
+
+  <div class="page-header">
+    <h1>Customer Management</h1>
+    <p>Add / Update / Delete customers</p>
+  </div>
+
+  <div class="customer-grid">
+
+    <!-- FORM -->
+    <div class="form-card">
+
+      <h2>
+        {{ isEdit ? 'Update Customer' : 'Add Customer' }}
+      </h2>
+
+      <input
+        type="text"
+        placeholder="Customer Full Name"
+        [(ngModel)]="customer.fullName">
+
+      <input
+        type="text"
+        placeholder="Phone Number"
+        [(ngModel)]="customer.phone">
+
+      <div class="btn-row">
+
+        <button
+          class="save-btn"
+          (click)="saveCustomer()">
+
+          {{ isEdit ? 'Update' : 'Save' }}
+
+        </button>
+
+        <button
+          class="cancel-btn"
+          (click)="reset()">
+
+          Clear
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+
+      <h2>Customers List</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Phone</th>
+            <th>Total Orders</th>
+            <th>Orders</th>
+            <th>Action</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of customers">
+
+            <td>{{ item.id }}</td>
+
+            <td>{{ item.fullName }}</td>
+
+            <td>{{ item.phone }}</td>
+
+            <td>{{ item.orders?.length || 0 }}</td>
+
+            <td>
+
+              <div class="orders-box">
+
+                <div *ngFor="let order of item.orders">
+
+                  Order #{{ order.id }}
+
+                </div>
+
+              </div>
+
+            </td>
+
+            <td>
+
+              <button
+                class="edit"
+                (click)="editCustomer(item)">
+
+                Edit
+
+              </button>
+
+              <button
+                class="delete"
+                (click)="deleteCustomer(item.id)">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

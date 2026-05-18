@@ -1,0 +1,101 @@
+<div class="products-page">
+
+  <div class="page-header">
+    <h1>Products Management</h1>
+    <p>Add / Edit / Delete products</p>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="form-card">
+
+      <h2>{{ isEdit ? 'Update Product' : 'Add Product' }}</h2>
+
+      <input
+        type="text"
+        placeholder="Product Name"
+        [(ngModel)]="product.name">
+
+      <input
+        type="number"
+        placeholder="Price"
+        [(ngModel)]="product.price">
+
+      <input
+        type="number"
+        placeholder="Stock"
+        [(ngModel)]="product.stock">
+
+      <select [(ngModel)]="product.categoryId">
+        <option [ngValue]="0">Select Category</option>
+
+        <option
+          *ngFor="let c of categories"
+          [ngValue]="c.id">
+          {{ c.name }}
+        </option>
+      </select>
+
+      <div class="btn-row">
+        <button class="save-btn" (click)="saveProduct()">
+          {{ isEdit ? 'Update' : 'Save' }}
+        </button>
+
+        <button class="cancel-btn" (click)="resetForm()">
+          Clear
+        </button>
+      </div>
+
+    </div>
+
+
+    <div class="table-card">
+
+      <h2>Products List</h2>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Category</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of products">
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>${{ item.price }}</td>
+            <td>{{ item.stock }}</td>
+            <td>{{ item.categoryName }}</td>
+
+            <td>
+              <button
+                class="edit"
+                (click)="editProduct(item)">
+                Edit
+              </button>
+
+              <button
+                class="delete"
+                (click)="deleteProduct(item.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

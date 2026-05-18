@@ -1,0 +1,177 @@
+<div class="invoice-page">
+
+  <div class="page-header">
+    <h1>Invoice Management</h1>
+    <p>Generate and manage invoices</p>
+  </div>
+
+  <div class="invoice-grid">
+
+    <!-- FORM -->
+    <div class="form-card">
+
+      <h2>
+        {{ isEdit ? 'Update Invoice' : 'Generate Invoice' }}
+      </h2>
+
+      <!-- ORDER -->
+      <select [(ngModel)]="selectedOrderId">
+
+        <option [ngValue]="0">
+          Select Order
+        </option>
+
+        <option
+          *ngFor="let o of orders"
+          [ngValue]="o.id">
+
+          Order #{{ o.id }} - {{ o.customerName }}
+
+        </option>
+
+      </select>
+
+      <!-- PAYMENT -->
+      <select [(ngModel)]="paymentMethod">
+
+        <option>Cash</option>
+        <option>Card</option>
+        <option>Online</option>
+
+      </select>
+
+      <div class="btn-row">
+
+        <button
+          class="save-btn"
+          (click)="saveInvoice()">
+
+          {{ isEdit ? 'Update' : 'Generate' }}
+
+        </button>
+
+        <button
+          class="cancel-btn"
+          (click)="reset()">
+
+          Clear
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+
+      <h2>Invoice List</h2>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Invoice</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Products</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of invoices">
+
+            <td>
+              {{ item.id }}
+            </td>
+
+            <td>
+              {{ item.invoiceNumber }}
+            </td>
+
+            <td>
+              {{ item.customerName }}
+            </td>
+
+            <td>
+              {{ item.customerPhone }}
+            </td>
+
+            <td>
+
+              <div
+                class="product-box"
+                *ngFor="let p of item.items">
+
+                <div>
+                  {{ p.productName }}
+                </div>
+
+                <small>
+                  Qty: {{ p.quantity }}
+                </small>
+
+              </div>
+
+            </td>
+
+            <td>
+
+              <div class="price-box">
+
+                <div>
+                  Sub: ₹{{ item.subTotal }}
+                </div>
+
+                <div>
+                  Tax: ₹{{ item.tax }}
+                </div>
+
+                <div class="grand-total">
+                  ₹{{ item.grandTotal }}
+                </div>
+
+              </div>
+
+            </td>
+
+            <td>
+              {{ item.invoiceDate | date:'short' }}
+            </td>
+
+            <td>
+
+              <button
+                class="edit"
+                (click)="editInvoice(item)">
+
+                Edit
+
+              </button>
+
+              <button
+                class="delete"
+                (click)="deleteInvoice(item.id)">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

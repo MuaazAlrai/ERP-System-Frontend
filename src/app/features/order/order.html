@@ -1,0 +1,187 @@
+<div class="orders-page">
+
+  <div class="page-header">
+    <h1>Order Management</h1>
+    <p>Create and manage customer orders</p>
+  </div>
+
+  <div class="order-grid">
+
+    <!-- FORM -->
+    <div class="form-card">
+
+      <h2>
+        {{ isEdit ? 'Update Order' : 'Create Order' }}
+      </h2>
+
+      <!-- CUSTOMER -->
+      <select [(ngModel)]="selectedCustomerId">
+
+        <option [ngValue]="0">
+          Select Customer
+        </option>
+
+        <option
+          *ngFor="let c of customers"
+          [ngValue]="c.id">
+
+          {{ c.fullName }}
+
+        </option>
+
+      </select>
+
+      <!-- PRODUCT -->
+      <select
+        [(ngModel)]="selectedProductId"
+        (change)="onProductChange()">
+
+        <option [ngValue]="0">
+          Select Product
+        </option>
+
+        <option
+          *ngFor="let p of products"
+          [ngValue]="p.id">
+
+          {{ p.name }}
+
+        </option>
+
+      </select>
+
+      <!-- QUANTITY -->
+      <input
+        type="number"
+        placeholder="Quantity"
+        [(ngModel)]="quantity">
+
+      <!-- PRICE -->
+      <input
+        type="number"
+        placeholder="Price"
+        [(ngModel)]="price"
+        readonly>
+
+      <div class="btn-row">
+
+        <button
+          class="save-btn"
+          (click)="saveOrder()">
+
+          {{ isEdit ? 'Update' : 'Save' }}
+
+        </button>
+
+        <button
+          class="cancel-btn"
+          (click)="reset()">
+
+          Clear
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+
+      <h2>Orders List</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+
+            <th>Customer</th>
+
+            <th>Products</th>
+
+            <th>Qty</th>
+
+            <th>Total</th>
+
+            <th>Date</th>
+
+            <th>Action</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of orders">
+
+            <td>{{ item.id }}</td>
+
+            <td>{{ item.customerName }}</td>
+
+            <td>
+
+              <div *ngFor="let product of item.items">
+
+                {{ product.productName }}
+
+              </div>
+
+            </td>
+
+            <td>
+
+              <div *ngFor="let product of item.items">
+
+                {{ product.quantity }}
+
+              </div>
+
+            </td>
+
+            <td>
+
+              Rs. {{ getGrandTotal(item) }}
+
+            </td>
+
+            <td>
+
+              {{ item.orderDate | date:'short' }}
+
+            </td>
+
+            <td>
+
+              <button
+                class="edit"
+                (click)="editOrder(item)">
+
+                Edit
+
+              </button>
+
+              <button
+                class="delete"
+                (click)="deleteOrder(item.id)">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

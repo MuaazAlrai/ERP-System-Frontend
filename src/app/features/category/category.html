@@ -1,0 +1,88 @@
+<div class="categories-page">
+
+  <div class="page-header">
+    <h1>Category Management</h1>
+    <p>Create / Update / Delete categories</p>
+  </div>
+
+  <div class="category-grid">
+
+    <!-- FORM -->
+    <div class="form-card">
+
+  <h2>{{ isEdit ? 'Update Category' : 'Add Category' }}</h2>
+
+  <input
+    type="text"
+    placeholder="Category Name"
+    [(ngModel)]="category.name">
+
+  <select [(ngModel)]="selectedProductId">
+    <option [value]="0">Select Product</option>
+
+    <option *ngFor="let p of allProducts" [value]="p.id">
+      {{ p.name }}
+    </option>
+  </select>
+
+  <button class="add-product-btn" (click)="addProduct()">
+    Add Product
+  </button>
+
+  <div class="selected-products">
+    <div *ngFor="let p of category.products">
+      {{ p.name }} - ${{ p.price }}
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="save-btn" (click)="saveCategory()">
+      {{ isEdit ? 'Update' : 'Save' }}
+    </button>
+
+    <button class="cancel-btn" (click)="reset()">
+      Clear
+    </button>
+  </div>
+
+</div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+
+      <h2>Categories List</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Products</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of categories">
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.products?.length || 0 }}</td>
+            <td>
+              <button class="edit" (click)="editCategory(item)">
+                Edit
+              </button>
+
+              <button class="delete" (click)="deleteCategory(item.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
